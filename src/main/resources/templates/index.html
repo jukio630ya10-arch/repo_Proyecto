@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>	<title>Gestión Restaurante MVC</title>
+</head>
+<body><header>
+    <h1>Sistema de Gestión - Restaurante</h1>
+    <nav>
+        <a th:href="@{/categorias}">Categorías</a>
+        <a th:href="@{/productos}">Productos</a>
+        <a th:href="@{/clientes}">Clientes</a>
+        <a th:href="@{/mesas}">Mesas</a>
+        <a th:href="@{/reservas}">Reservas</a>
+        <a th:href="@{/pedidos}">Pedidos</a>
+    </nav>
+</header>
+<section class="cards">
+    <article><h3>Clientes</h3><p th:text="${clientes}">0</p></article>
+    <article><h3>Productos</h3><p th:text="${productos}">0</p></article>
+    <article><h3>Pedidos</h3><p th:text="${pedidos}">0</p></article>
+    <article><h3>Reservas</h3><p th:text="${reservas}">0</p></article>
+</section>
+</body>
+</html>

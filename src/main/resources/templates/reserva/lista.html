@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+	<head></head><meta charset="UTF-8">
+		<title>Reservas</title>
+	</head>
+	<body>
+<a th:href="@{/}">Inicio</a><h2>Reservas</h2>
+<form th:action="@{/reservas}" method="post" th:object="${reserva}">
+<input type="date" th:field="*{fecha}" required>
+<input type="time" th:field="*{hora}" required>
+<input type="number" th:field="*{cantidadPersonas}" placeholder="Cantidad" required>
+	<select th:field="*{cliente}"><option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nombres + ' ' + c.apellidos}"></option></select>
+	<select th:field="*{mesa}"><option th:each="m : ${mesas}" th:value="${m.id}" th:text="${'Mesa ' + m.numero}"></option></select>
+	<select th:field="*{estado}"><option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option></select>
+	<input th:field="*{observacion}" placeholder="Observación">
+<button>Guardar</button></form>
+<table>
+	<tr>
+		<th>ID</th>
+		<th>Fecha</th>
+		<th>Hora</th>
+		<th>Personas</th>
+	</tr>
+	
+	<tr th:each="r:${reservas}">
+		<td th:text="${r.id}"></td><td th:text="${r.fecha}"></td>
+		<td th:text="${r.hora}"></td><td th:text="${r.cantidadPersonas}"></td>
+	</tr></table>
+</body></html>

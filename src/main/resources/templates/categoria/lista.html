@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+	<meta charset="UTF-8">
+	<title>Categorías</title>
+</head>
+<body>
+	
+<a th:href="@{/}">Inicio</a><h2>Categorías</h2>
+<form th:action="@{/categorias}" method="post" th:object="${categoria}">
+<input th:field="*{nombre}" placeholder="Nombre" required>
+<input th:field="*{descripcion}" placeholder="Descripción">
+<select th:field="*{estado}"><option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option></select>
+<button>Guardar</button></form>
+<table><tr><th>ID</th><th>Nombre</th><th>Estado</th></tr><tr th:each="c:${categorias}"><td th:text="${c.id}"></td><td th:text="${c.nombre}"></td><td th:text="${c.estado}"></td></tr></table>
+</body></html>

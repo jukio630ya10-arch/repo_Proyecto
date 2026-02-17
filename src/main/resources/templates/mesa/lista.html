@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+	<meta charset="UTF-8">
+	<title>Mesas</title>
+</head><body>
+<a th:href="@{/}">Inicio</a><h2>Mesas</h2>
+<form th:action="@{/mesas}" method="post" th:object="${mesa}">
+<input type="number" th:field="*{numero}" placeholder="Número" required>
+<input type="number" th:field="*{capacidad}" placeholder="Capacidad" required>
+<select th:field="*{estado}"><option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option>
+</select>
+<button>Guardar</button>
+
+</form>
+<table>
+	<tr>
+		<th>ID</th>
+		<th>Número</th>
+		<th>Capacidad</th>
+		<th>Estado</th>
+	</tr>
+	
+	<tr th:each="m:${mesas}"><td th:text="${m.id}"></td>
+	<td th:text="${m.numero}"></td>
+	<td th:text="${m.capacidad}"></td>
+	<td th:text="${m.estado}"></td></tr>
+
+</table>
+</body></html>

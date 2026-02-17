@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+	<meta charset="UTF-8">
+	<title>Clientes</title>
+</head><body>
+<a th:href="@{/}">Inicio</a>
+<h2>Clientes</h2>
+<form th:action="@{/clientes}" method="post" th:object="${cliente}">
+<input th:field="*{nombres}" placeholder="Nombres" required>
+<input th:field="*{apellidos}" placeholder="Apellidos" required>
+<input th:field="*{telefono}" placeholder="Teléfono">
+<input th:field="*{correo}" placeholder="Correo">
+<input th:field="*{direccion}" placeholder="Dirección">
+<button>Guardar</button></form>
+<table>
+	<tr>
+		<th>ID</th>
+		<th>Cliente</th>
+		<th>Teléfono</th></tr>
+		<tr th:each="c:${clientes}"><td th:text="${c.id}"></td>
+		<td th:text="${c.nombres + ' ' + c.apellidos}"></td>
+		<td th:text="${c.telefono}"></td></tr></table>
+</body></html>
